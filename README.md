@@ -1,7 +1,7 @@
 
-  # Retrospective Tool
+  # Retro Runner
 
-  This is a code bundle for Retrospective Tool. The original project is available at https://www.figma.com/design/nvOHLuAuFAMvs6ch4ynz4R/Retrospective-Tool.
+  The Retro Runner web app is a tool that enables easy squad retro ceremonies. Contributions welcome, especially from my Timely friends!
 
   ## Running the code
 
