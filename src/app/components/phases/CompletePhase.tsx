@@ -45,17 +45,10 @@ export function CompletePhase({ retro, onBack }: Props) {
     for (const g of sortedGroups) {
       const votes = getGroupVoteCount(g.id);
       const notes = getNotesForGroup(retro, g.id);
-      const actions = retro.actionItems.filter((a) => a.groupId === g.id);
       lines.push(`\n### ${g.title} (${votes} votes)`);
       for (const n of notes) {
         const meta = CATEGORY_META[n.category];
         lines.push(`- [${meta.label}] ${n.text} — ${n.anonymize ? "Anonymous" : participantMap[n.authorId] ?? "?"}`);
-      }
-      if (actions.length > 0) {
-        lines.push("\n**Action Items:**");
-        for (const a of actions) {
-          lines.push(`- [${a.done ? "x" : " "}] ${a.text}`);
-        }
       }
     }
 
@@ -109,10 +102,6 @@ export function CompletePhase({ retro, onBack }: Props) {
             </div>
             <div className="p-5 space-y-2">
               {retro.actionItems.map((a) => {
-                const group =
-                  a.groupId === OTHER_GROUP_ID
-                    ? { id: OTHER_GROUP_ID, title: OTHER_GROUP_TITLE }
-                    : retro.groups.find((g) => g.id === a.groupId);
                 return (
                   <div key={a.id} className="flex items-start gap-3">
                     {a.done ? (
@@ -128,11 +117,6 @@ export function CompletePhase({ retro, onBack }: Props) {
                         {a.text}
                       </span>
                     </div>
-                    {group && (
-                      <span className="text-slate-400 shrink-0" style={{ fontSize: 11 }}>
-                        {group.title}
-                      </span>
-                    )}
                   </div>
                 );
               })}
@@ -148,7 +132,6 @@ export function CompletePhase({ retro, onBack }: Props) {
           {sortedGroups.map((group, i) => {
             const votes = getGroupVoteCount(group.id);
             const notes = getNotesForGroup(retro, group.id);
-            const actions = retro.actionItems.filter((a) => a.groupId === group.id);
 
             return (
               <div key={group.id} className="bg-white border border-slate-200 rounded-xl overflow-hidden">
@@ -180,29 +163,6 @@ export function CompletePhase({ retro, onBack }: Props) {
                     })}
                   </div>
 
-                  {/* Action items for this group */}
-                  {actions.length > 0 && (
-                    <div className="border-t border-slate-100 pt-4">
-                      <p className="text-slate-500 mb-2.5" style={{ fontSize: 12, fontWeight: 600 }}>ACTION ITEMS</p>
-                      <div className="space-y-2">
-                        {actions.map((a) => (
-                          <div key={a.id} className="flex items-center gap-2">
-                            {a.done ? (
-                              <CheckSquare size={15} className="text-emerald-500 shrink-0" />
-                            ) : (
-                              <Square size={15} className="text-slate-300 shrink-0" />
-                            )}
-                            <span
-                              className={a.done ? "text-slate-400 line-through" : "text-slate-700"}
-                              style={{ fontSize: 13 }}
-                            >
-                              {a.text}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
             );
